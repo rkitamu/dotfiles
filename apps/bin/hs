@@ -1,0 +1,9 @@
+#!/usr/bin/env zsh
+# herdr セッションを fzf で選んで attach (一覧にない名前を入力して Enter で新規作成、Esc でキャンセル)
+out=$(herdr session list 2>/dev/null \
+      | awk '{d=$3; sub("^" ENVIRON["HOME"], "~", d); printf "%-20s %-8s %s\n", $1, $2, d}' \
+      | fzf --cycle --header-lines=1 --border-label=' herdr sessions ' --prompt='herdr> ' --print-query)
+(( $? == 130 )) && exit 0
+lines=("${(@f)out}")
+if (( ${#lines} >= 2 )); then name=${lines[2]%% *}; else name=${lines[1]}; fi
+[[ -n $name ]] && exec herdr --session "$name"

@@ -40,6 +40,7 @@ powershell -ExecutionPolicy Bypass -File vscode\install.ps1
 | `alttab/` | AltTab (defaults) | macOS のみ。リンクではなく `defaults import` |
 | `herdr/` | `~/.config/herdr/config.toml` | Linux / macOS |
 | `claude/` | `~/.claude/CLAUDE.md` | Claude Code の全セッション共通のルール |
+| `bin/` | `~/.local/bin/` | 自作コマンド。`hs` は Linux / macOS、`unzipjp` は Linux のみ |
 | `hhkb/` | - | HHKB keyboard layout (manual) |
 
 ## Note
