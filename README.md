@@ -29,7 +29,7 @@ powershell -ExecutionPolicy Bypass -File vscode\install.ps1
 
 | Directory | Target | Note |
 |-----------|--------|------|
-| `git/` | `~/.gitconfig` | 下記 |
+| `git/` | `~/.gitconfig` | 下記。Linux で delta があれば `~/.gitconfig.os` も |
 | `vim/` | `~/.vimrc` | |
 | `nvim/` | `~/.config/nvim/init.lua` | |
 | `vscode/` | OS-dependent VS Code User dir | |
@@ -39,6 +39,7 @@ powershell -ExecutionPolicy Bypass -File vscode\install.ps1
 | `karabiner/` | `~/.config/karabiner` | macOS のみ。ディレクトリごとリンク |
 | `alttab/` | AltTab (defaults) | macOS のみ。リンクではなく `defaults import` |
 | `herdr/` | `~/.config/herdr/config.toml` | Linux / macOS |
+| `gh/` | `~/.config/gh-dash/config.yml` | Linux で delta があるときのみ。gh の pager も delta にする (リンクではなく `gh config set`) |
 | `claude/` | `~/.claude/CLAUDE.md` | Claude Code の全セッション共通のルール |
 | `bin/` | `~/.local/bin/` | 自作コマンド。`hs` は Linux / macOS、`unzipjp` は Linux のみ |
 | `hhkb/` | - | HHKB keyboard layout (manual) |
@@ -67,6 +68,16 @@ identity が設定されていない場所ではコミットできない。ど�
 [user]
 	name = Your Name
 	email = you@example.com
+```
+
+## delta / gh extension
+
+以下は任意。Linux では、delta を入れてから `install.sh` を流すと、git と gh の差分表示が delta になり、gh-dash の設定がリンクされる。
+
+```bash
+brew install git-delta
+gh extension install dlvhdr/gh-dash
+gh extension install github/gh-stack
 ```
 
 ## zsh

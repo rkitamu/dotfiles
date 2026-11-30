@@ -3,13 +3,13 @@
 - 構成: アプリごとに `apps/<app>/install.sh` を置き、`lib/common.sh` の `link_file` でシンボリックリンクを張る。ルートの `install.sh` に APPS 一覧。
   - `link_file` は、すでに正しいリンクなら何もしない（`OK` と表示）。別のもの（ファイル、ディレクトリ、別の場所へのリンク、切れたリンク）があれば `.bak` に退避してから張る。`.bak` がすでにあれば `.bak.<日時>`（さらに連番）にし、既存の退避は上書きしない。
   - `bash install.sh --dry-run`（または `DOTFILES_DRY_RUN=1`、個別の `apps/*/install.sh --dry-run` も可）は、退避先・リンク先・変更件数を表示するだけで何も書き換えない。
-  - gnome（dconf）と alttab（defaults）はリンクではなく import。違うキーだけを書き、書く前の値を `~/.local/state/dotfiles/<app>/` に残す。
-  - git の identity は dotfiles に置かない。`apps/git/.gitconfig` は `useConfigOnly = true` と `~/.gitconfig.local` の include だけを持ち、どこでどの identity を使うかはマシンごとに `~/.gitconfig.local`（dotfiles の外）に書く。
+  - gnome（dconf）と alttab（defaults）、gh（`gh config set pager`）はリンクではなく import。違うキーだけを書き、書く前の値を `~/.local/state/dotfiles/<app>/` に残す。
+  - git の identity は dotfiles に置かない。`apps/git/.gitconfig` は `useConfigOnly = true` と `~/.gitconfig.os`・`~/.gitconfig.local` の include を持ち、どこでどの identity を使うかはマシンごとに `~/.gitconfig.local`（dotfiles の外）に書く。
 - claude: `apps/claude/CLAUDE.md` → `~/.claude/CLAUDE.md`（Windows も `$HOME\.claude\CLAUDE.md`）。Claude Code の全セッションに効くユーザーのルール。`~/.claude` には履歴や認証情報が同居するので、ディレクトリではなくファイルだけをリンクする。
   - macOS では claude と vscode の `install.sh` は何もしない。macOS のマシンは `~/.claude/CLAUDE.md` と VS Code の設定を dotfiles の外で管理している。
 - 編集は dotfiles 側のファイルで行い、リンク先（`~/.config` など）を直接触らない。
 - OS で変わる設定は、共通のファイルに条件分岐で書かず、`apps/<app>/macos.*` / `linux.*` に分ける。
-  - `install.sh` がその OS のファイルを `<リンク先>.os` としてリンクし、共通のファイルは `.os` があれば読み込む（ghostty の `config.os`、vim の `~/.vimrc.os`）。
+  - `install.sh` がその OS のファイルを `<リンク先>.os` としてリンクし、共通のファイルは `.os` があれば読み込む（ghostty の `config.os`、vim の `~/.vimrc.os`、git の `~/.gitconfig.os`）。
   - 片方の OS で足した設定は、もう片方でも要ると確かめるまで OS 別のファイルに置く。共通のファイルに置くと、pull しただけで別のマシンの振る舞いが変わるため。
 
 ## 壊さないための決めごと
