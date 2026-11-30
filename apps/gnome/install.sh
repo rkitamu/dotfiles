@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=../../lib/common.sh
 source "$SCRIPT_DIR/../../lib/common.sh"
 
-echo "[gnome] Installing GNOME settings (power / mouse / tiling)..."
+echo "[gnome] Installing GNOME settings (power / mouse / tiling / appearance)..."
 
 # GNOME 以外 (macOS / 他 DE / CI) では何もしない
 case "${XDG_CURRENT_DESKTOP:-}" in
@@ -20,6 +20,34 @@ if ! command -v dconf >/dev/null 2>&1; then
   echo "[gnome] dconf not found. Skipped."
   exit 0
 fi
+
+# 壁紙はリンクにせずコピーする。リンクだと dotfiles を移動したときに壁紙が切れる。
+install_wallpaper() {
+  local source="$SCRIPT_DIR/../../images/$1"
+  local target="$HOME/.local/share/backgrounds/$1"
+
+  if [ -f "$target" ] && [ ! -L "$target" ] && cmp -s "$source" "$target"; then
+    echo "[gnome] OK $(tildify "$target")"
+    return 0
+  fi
+
+  if [ -e "$target" ] || [ -L "$target" ]; then
+    backup_existing "$target" gnome
+  fi
+
+  note_change "copy $target"
+  if is_dry_run; then
+    echo "[gnome] (dry-run) copy images/$1 -> $(tildify "$target")"
+    return 0
+  fi
+
+  mkdir -p "$(dirname "$target")"
+  cp "$source" "$target"
+  echo "[gnome] Copied images/$1 -> $(tildify "$target")"
+}
+
+install_wallpaper wallpaper-light.png
+install_wallpaper wallpaper-dark.png
 
 # dconf はバイナリ DB なのでシンボリックリンクではなく、settings.ini のキーを 1 つずつ書き込む。
 # settings.ini に書かれたキーだけを扱い、他のキーには触れない。
@@ -44,6 +72,7 @@ while IFS= read -r line || [ -n "$line" ]; do
       fi
       key="/$section/${line%%=*}"
       new="${line#*=}"
+      new="${new//\$HOME/"$HOME"}"
       old="$(dconf read "$key")"
       if [ "$old" = "$new" ]; then
         echo "[gnome] OK $key = $new"

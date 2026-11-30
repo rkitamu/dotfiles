@@ -4,6 +4,7 @@
   - `link_file` は、すでに正しいリンクなら何もしない（`OK` と表示）。別のもの（ファイル、ディレクトリ、別の場所へのリンク、切れたリンク）があれば `.bak` に退避してから張る。`.bak` がすでにあれば `.bak.<日時>`（さらに連番）にし、既存の退避は上書きしない。
   - `bash install.sh --dry-run`（または `DOTFILES_DRY_RUN=1`、個別の `apps/*/install.sh --dry-run` も可）は、退避先・リンク先・変更件数を表示するだけで何も書き換えない。
   - gnome（dconf）と alttab（defaults）はリンクではなく import。違うキーだけを書き、書く前の値を `~/.local/state/dotfiles/<app>/` に残す。
+  - gnome の壁紙（`images/wallpaper-{light,dark}.png`）は、dotfiles を移動しても切れないように、リンクではなく `~/.local/share/backgrounds/` へコピーする。`settings.ini` の `picture-uri` は `$HOME` を展開しない形で持ち、`install.sh` が展開する。
   - git の identity は dotfiles に置かない。`apps/git/.gitconfig` は `useConfigOnly = true` と `~/.gitconfig.local` の include だけを持ち、どこでどの identity を使うかはマシンごとに `~/.gitconfig.local`（dotfiles の外）に書く。
 - claude: `apps/claude/CLAUDE.md` → `~/.claude/CLAUDE.md`（Windows も `$HOME\.claude\CLAUDE.md`）。Claude Code の全セッションに効くユーザーのルール。`~/.claude` には履歴や認証情報が同居するので、ディレクトリではなくファイルだけをリンクする。
   - macOS では claude と vscode の `install.sh` は何もしない。macOS のマシンは `~/.claude/CLAUDE.md` と VS Code の設定を dotfiles の外で管理している。
