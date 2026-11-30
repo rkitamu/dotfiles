@@ -114,7 +114,9 @@ jobs:
             $Top = Get-ChildItem -Force $env:USERPROFILE | Where-Object { $_.Name -match '^\.(gitconfig|vimrc|claude)' }
             $Sub = Get-ChildItem -Force -Recurse -Path "$env:APPDATA\Code"
             @($Top) + @($Sub) | ForEach-Object {
-              "$($_.FullName) $($_.Attributes) $($_.LastWriteTimeUtc.Ticks) $($_.Target)"
+              # NTFS updates directory times in listings lazily, so compare times of files only
+              $Time = if (-not $_.PSIsContainer) { $_.LastWriteTimeUtc.Ticks }
+              "$($_.FullName) $($_.Attributes) $Time $($_.Target)"
             }
           }
           function CheckUnchanged($Before) {
