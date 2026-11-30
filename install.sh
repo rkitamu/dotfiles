@@ -15,7 +15,7 @@ fi
 echo ""
 
 # List of app directories with install scripts
-APPS=(git vim nvim vscode ghostty zsh gnome gtk karabiner alttab herdr claude bin)
+APPS=(git vim nvim vscode ghostty zsh gnome gtk karabiner alttab herdr gh claude bin)
 
 DOTFILES_CHANGE_LOG="$(mktemp "${TMPDIR:-/tmp}/dotfiles-install.XXXXXX")"
 export DOTFILES_CHANGE_LOG
