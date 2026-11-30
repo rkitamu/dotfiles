@@ -117,6 +117,11 @@ jobs:
               "$($_.FullName) $($_.Attributes) $($_.LastWriteTimeUtc.Ticks) $($_.Target)"
             }
           }
+          function CheckUnchanged($Before) {
+            $After = (Snap) -join "`n"
+            if ($Before -ne $After) { "before:", $Before, "after:", $After | Out-Host }
+            Check "nothing changed" ($Before -eq $After)
+          }
           function IsLink($Path, $To) {
             $Item = Get-ChildItem -Force (Split-Path -Parent $Path) | Where-Object { $_.FullName -eq $Path }
             ($Item.LinkType -eq "SymbolicLink") -and (@($Item.Target)[0] -eq $To)
@@ -124,7 +129,7 @@ jobs:
           '@ | Set-Content "$env:RUNNER_TEMP\helpers.ps1"
           . "$env:RUNNER_TEMP\helpers.ps1"
           # file, with an existing .bak
-          Set-Content $GitConfig "old gitconfig"
+          Set-Content $GitConfig "# old gitconfig"
           Set-Content "$GitConfig.bak" "old backup"
           # link to elsewhere
           Set-Content $Elsewhere "elsewhere"
@@ -151,7 +156,7 @@ jobs:
           foreach ($App in "git", "vim", "vscode", "claude") {
             Install "apps\$App\install.ps1" "(dry-run) link" --dry-run
           }
-          Check "nothing changed" ($Before -eq ((Snap) -join "`n"))
+          CheckUnchanged $Before
           Check "parent directory is not created" (-not (Test-Path $Claude))
       - name: Run installer
         run: |
@@ -168,7 +173,7 @@ jobs:
           Check "existing .bak is kept" ((Get-Content "$GitConfig.bak") -eq "old backup")
           $Stamped = @(Get-ChildItem -Force $env:USERPROFILE | Where-Object { $_.Name -match '^\.gitconfig\.bak\.\d{14}$' })
           Check "one .bak.<timestamp> is made" ($Stamped.Count -eq 1)
-          Check "file content is kept" ((Get-Content $Stamped[0].FullName) -eq "old gitconfig")
+          Check "file content is kept" ((Get-Content $Stamped[0].FullName) -eq "# old gitconfig")
           Check "link to elsewhere is backed up" (IsLink "$Vimrc.bak" $Elsewhere)
           Check "file behind the link is kept" ((Get-Content $Elsewhere) -eq "elsewhere")
           Check "broken link is backed up" (IsLink "$User\settings.json.bak" $Missing)
@@ -182,4 +187,4 @@ jobs:
           foreach ($App in "git", "vim", "vscode", "claude") {
             Install "apps\$App\install.ps1" "[$App] OK"
           }
-          Check "nothing changed" ($Before -eq ((Snap) -join "`n"))
+          CheckUnchanged $Before
