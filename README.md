@@ -13,6 +13,9 @@ bash install.sh --dry-run
 
 # Windows (PowerShell as Administrator)
 powershell -ExecutionPolicy Bypass -File install.ps1
+
+# 何が変わるかだけを表示する (何も変更しない)
+powershell -ExecutionPolicy Bypass -File install.ps1 --dry-run
 ```
 
 ### Individual app
