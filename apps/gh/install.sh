@@ -7,10 +7,14 @@ source "$SCRIPT_DIR/../../lib/common.sh"
 
 echo "[gh] Installing gh settings..."
 
-if [ "$(uname -s)" != Linux ]; then
-  echo "[gh] Not Linux. Skipped."
-  exit 0
-fi
+case "$(uname -s)" in
+  Darwin) DASH_CONFIG="macos.gh-dash.yml" ;;
+  Linux) DASH_CONFIG="gh-dash.yml" ;;
+  *)
+    echo "[gh] Unsupported OS: $(uname -s). Skipped."
+    exit 0
+    ;;
+esac
 
 # gh-dash の設定も gh の pager も delta を使う
 if ! command -v delta >/dev/null 2>&1; then
@@ -18,7 +22,7 @@ if ! command -v delta >/dev/null 2>&1; then
   exit 0
 fi
 
-link_file "$SCRIPT_DIR/gh-dash.yml" "${XDG_CONFIG_HOME:-$HOME/.config}/gh-dash/config.yml" "gh"
+link_file "$SCRIPT_DIR/$DASH_CONFIG" "${XDG_CONFIG_HOME:-$HOME/.config}/gh-dash/config.yml" "gh"
 
 if ! command -v gh >/dev/null 2>&1; then
   echo "[gh] gh not found. pager skipped."
