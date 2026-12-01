@@ -11,6 +11,7 @@
 - 編集は dotfiles 側のファイルで行い、リンク先（`~/.config` など）を直接触らない。
 - OS で変わる設定は、共通のファイルに条件分岐で書かず、`apps/<app>/macos.*` / `linux.*` に分ける。
   - `install.sh` がその OS のファイルを `<リンク先>.os` としてリンクし、共通のファイルは `.os` があれば読み込む（ghostty の `config.os`、vim の `~/.vimrc.os`、git の `~/.gitconfig.os`）。
+  - 読み込みの仕組みが無いアプリは、OS ごとのファイルを丸ごと持ち、その OS のファイルをリンクする（gh-dash は Linux が `gh-dash.yml`、macOS が `macos.gh-dash.yml`）。
   - 片方の OS で足した設定は、もう片方でも要ると確かめるまで OS 別のファイルに置く。共通のファイルに置くと、pull しただけで別のマシンの振る舞いが変わるため。
 
 ## 壊さないための決めごと
