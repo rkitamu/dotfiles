@@ -4,7 +4,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Chrome限定: Cmd+C を Ctrl+C に変換（AWS Session Manager の Web ターミナルへ割り込み送信するため）",
+                        "description": "Chrome限定: Cmd+C を Ctrl+C に変換（Web ターミナルの Ctrl+C のため）",
                         "manipulators": [
                             {
                                 "conditions": [
